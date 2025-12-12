@@ -1,0 +1,145 @@
+/* --- Sección Principal (Menu/Hero) Estilo Kon-Tiki --- */
+
+.menu-section {
+  /* Mismo fondo papiro/arena del header para continuidad */
+  background-color: #F0E6D2; 
+  padding: 5rem 2rem;
+  text-align: center;
+  /* Borde inferior decorativo */
+  border-bottom: 5px solid #8B5A2B;
+}
+
+.menu-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 3rem; /* Más espacio para que respire como el océano */
+  flex-wrap: wrap;
+}
+
+.menu-content {
+  flex: 1;
+  min-width: 300px;
+  text-align: left;
+}
+
+/* TÍTULO: Grande, con serifa, estilo portada de libro antiguo */
+.menu-title {
+  font-size: 7vh; /* Mantenemos tu unidad, pero cambiamos estilo */
+  font-family: 'Georgia', serif;
+  font-weight: 900;
+  color: #5D4037; /* Café oscuro */
+  margin-bottom: 1.5rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.3);
+}
+
+/* DESCRIPCIÓN: Estilo texto de diario de viaje */
+.menu-description {
+  font-size: 2.5vh; /* Ajustado ligeramente para legibilidad */
+  color: #6D4C41; /* Un tono madera un poco más suave */
+  margin-bottom: 2.5rem;
+  line-height: 1.8;
+  font-family: 'Georgia', serif;
+  font-style: italic; /* Cursiva para que parezca escrito a mano */
+}
+
+/* BOTÓN: Estilo madera sólida que cambia a océano */
+.explore-btn {
+  padding: 1rem 2rem;
+  background-color: #5D4037; /* Madera oscura */
+  color: #F0E6D2; /* Texto color arena */
+  border: 2px solid #5D4037;
+  border-radius: 2px; /* Bordes casi rectos (rústico) */
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 2.5vh; /* Ajustado para que no sea gigante */
+  font-family: sans-serif; /* Contraste con el resto */
+  box-shadow: 4px 4px 0px rgba(0,0,0,0.2); /* Sombra dura */
+}
+
+.explore-btn:hover {
+  background-color: #008B8B; /* Turquesa del Pacífico */
+  border-color: #008B8B;
+  color: #FFF;
+  transform: translateY(-2px); /* Pequeño movimiento al flotar */
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+}
+
+/* IMAGEN: Marco tipo fotografía antigua o ventana de barco */
+.menu-image {
+  flex: 1;
+  min-width: 300px;
+  /* Quitamos el border-radius grande y ponemos uno pequeño */
+  border-radius: 4px; 
+  /* Marco blanco grueso como foto polaroid o cuadro */
+  border: 10px solid #FFF; 
+  box-shadow: 0 10px 20px rgba(93, 64, 55, 0.2);
+  transform: rotate(2deg); /* Ligera inclinación para dar dinamismo "natural" */
+  transition: transform 0.5s ease;
+}
+
+.menu-image:hover {
+  transform: rotate(0deg) scale(1.02); /* Se endereza al pasar el mouse */
+}
+
+.model-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  /* Sepia sutil para que la foto combine con lo rústico */
+  filter: sepia(20%); 
+  transition: filter 0.3s ease;
+}
+
+.menu-image:hover .model-img {
+  filter: sepia(0%); /* Vuelve a color normal al pasar el mouse */
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .menu-section {
+    padding: 3rem 1rem;
+    border-bottom: none;
+  }
+
+  .menu-container {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .menu-content {
+    min-width: 100%;
+    text-align: center;
+  }
+
+  .menu-title {
+    font-size: 3.5rem; /* Ajuste para móviles */
+  }
+
+  .menu-description {
+    font-size: 1.2rem;
+    padding: 0 1rem;
+  }
+
+  .explore-btn {
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+    width: 100%; /* Botón ancho en celular */
+  }
+
+  .menu-image {
+    min-width: 100%;
+    max-width: 100%;
+    transform: rotate(0deg); /* Sin rotación en celular para ahorrar espacio */
+    border-width: 5px;
+  }
+}
